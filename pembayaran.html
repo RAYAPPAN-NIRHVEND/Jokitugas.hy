@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pembayaran - JOKI TUGAS.HY</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-wrapper">
+        <div class="logo"><h1>JOKI TUGAS.HY</h1></div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Layanan</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="pembayaran.html" class="btn-nav active">Pembayaran</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>PEMBAYARAN</h1>
+      <p>Pilih metode pembayaran yang paling mudah untuk Anda</p>
+    </div>
+  </section>
+
+  <section class="payment-section">
+    <div class="container">
+      <div class="payment-layout">
+        <div class="order-summary reveal-left-3d">
+          <h2>RINGKASAN PESANAN</h2>
+          <div class="package-selection">
+            <label for="packageSelect">Pilih Paket Layanan</label>
+            <select id="packageSelect" class="form-select">
+              <option value="2500000">Paket SD-SMP — Rp 25K-100K/Transaksi</option>
+              <option value="5000000" selected>Paket SMA-Perguruan Tinggi — Rp 100K-5Jt</option>
+              <option value="10000000">Paket Office Work — Rp 500K-1Jt</option>
+            </select>
+          </div>
+          <div class="billing-period">
+            <label>Periode Billing</label>
+            <div class="period-options">
+              <label class="radio-option">
+                <input type="radio" name="period" value="1" checked>
+                <span>Bulanan</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="period" value="12">
+                <span>Tahunan (Hemat 20%)</span>
+              </label>
+            </div>
+          </div>
+          <div class="order-details">
+            <div class="detail-row"><span>Paket:</span><span id="packageName">SMA-Perguruan Tinggi</span></div>
+            <div class="detail-row"><span>Harga/bln:</span><span id="monthlyPrice">Rp 5.000.000</span></div>
+            <div class="detail-row"><span>Periode:</span><span id="periodText">1 Bulan</span></div>
+            <div class="detail-row"><span>Diskon:</span><span id="discount">Rp 0</span></div>
+            <div class="detail-row total-row"><span>TOTAL:</span><span id="totalPrice">Rp 5.000.000</span></div>
+          </div>
+          <div class="promo-code">
+            <input type="text" placeholder="Kode Promo" id="promoInput">
+            <button type="button" class="btn-promo">APPLY</button>
+          </div>
+        </div>
+
+        <div class="payment-methods reveal-right-3d">
+          <h2>METODE PEMBAYARAN</h2>
+          <div class="payment-category">
+            <h3><i class="fas fa-wallet"></i>&nbsp; E-WALLET</h3>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="dana">
+              <div class="payment-card">
+                <div class="payment-logo dana-logo"><span>DANA</span></div>
+                <div class="payment-info"><h4>DANA</h4><p>Bayar dengan DANA e-wallet</p></div>
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="gopay">
+              <div class="payment-card">
+                <div class="payment-logo gopay-logo"><span>GoPay</span></div>
+                <div class="payment-info"><h4>GoPay</h4><p>Bayar dengan GoPay</p></div>
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="shopeepay">
+              <div class="payment-card">
+                <div class="payment-logo shopeepay-logo"><span>SPay</span></div>
+                <div class="payment-info"><h4>ShopeePay</h4><p>Bayar dengan ShopeePay</p></div>
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </label>
+          </div>
+          <div class="payment-category">
+            <h3><i class="fas fa-university"></i>&nbsp; TRANSFER BANK</h3>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="bca" checked>
+              <div class="payment-card">
+                <div class="payment-logo bca-logo"><span>BCA</span></div>
+                <div class="payment-info"><h4>Bank BCA</h4><p>Transfer ke rekening BCA</p></div>
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </label>
+          </div>
+          <div class="customer-form">
+            <h3>DATA PELANGGAN</h3>
+            <form id="paymentForm">
+              <div class="form-group">
+                <label for="custName">Nama Lengkap *</label>
+                <input type="text" id="custName" placeholder="Nama lengkap Anda" required>
+              </div>
+              <div class="form-group">
+                <label for="custEmail">Email *</label>
+                <input type="email" id="custEmail" placeholder="email@contoh.com" required>
+              </div>
+              <div class="form-group">
+                <label for="custPhone">Nomor Telepon *</label>
+                <input type="tel" id="custPhone" placeholder="08xx-xxxx-xxxx" required>
+              </div>
+              <div class="form-group">
+                <label for="custCompany">Nama Perusahaan (Opsional)</label>
+                <input type="text" id="custCompany" placeholder="Opsional">
+              </div>
+              <div class="terms-checkbox">
+                <label>
+                  <input type="checkbox" required>
+                  <span>Saya menyetujui <a href="#">syarat dan ketentuan</a> yang berlaku</span>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-lock"></i>&nbsp; BAYAR SEKARANG
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <section class="security-info">
+    <div class="container">
+      <div class="security-grid">
+        <div class="security-item reveal-3d stagger-1">
+          <i class="fas fa-shield-alt"></i>
+          <h4>Pembayaran Aman</h4>
+          <p>Transaksi Anda dilindungi dengan enkripsi SSL tingkat tinggi</p>
+        </div>
+        <div class="security-item reveal-3d stagger-2">
+          <i class="fas fa-lock"></i>
+          <h4>Data Terlindungi</h4>
+          <p>Informasi pribadi Anda dijaga kerahasiaannya sepenuhnya</p>
+        </div>
+        <div class="security-item reveal-3d stagger-3">
+          <i class="fas fa-headset"></i>
+          <h4>Dukungan 24/7</h4>
+          <p>Tim kami siap membantu Anda kapan saja tanpa henti</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a href="https://wa.me/6289620682600?text=Halo,%20saya%20ingin%20bertanya%20tentang%20pembayaran" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h3>JOKI TUGAS.HY</h3><p>Memudahkan pekerjaan Anda dari SD sampai Kuliah dengan solusi profesional dan terpercaya.</p></div>
+        <div class="footer-col"><h4>Navigasi</h4><ul><li><a href="index.html">Beranda</a></li><li><a href="layanan.html">Layanan</a></li><li><a href="tentang.html">Tentang</a></li><li><a href="kontak.html">Kontak</a></li></ul></div>
+        <div class="footer-col"><h4>Kontak</h4><ul><li><i class="fab fa-whatsapp"></i> +62 896-2068-2600</li><li><i class="fas fa-envelope"></i> jokitugashy@gmail.com</li></ul></div>
+        <div class="footer-col"><h4>Sosial Media</h4><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 JOKI TUGAS.HY — All rights reserved.</p></div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
